@@ -4,4 +4,4 @@
 
 **Proposal Proyek**
 
-📄 [Proposal Projek Kelompok 4 (PDF)](./PROPOSAL_KELOMPOK4_SO.pdf)
+📄 [Proposal Projek Kelompok 4 (PDF)](./PROPOSAL_KELOMPOK-4_SO.pdf)
