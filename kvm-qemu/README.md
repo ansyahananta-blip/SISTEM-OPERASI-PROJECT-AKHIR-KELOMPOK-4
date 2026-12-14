@@ -92,17 +92,24 @@ Sumber: [`logs/verifikasi.log`](./logs/verifikasi.log) (dibuat ulang setiap `ver
 | Akselerasi di QEMU | `virsh qemu-monitor-command ubuntu-kvm --hmp 'info kvm'` | `kvm support: enabled` |
 | Validasi host | `virt-host-validate qemu` | 12 PASS, 2 WARN (IOMMU, SEV) |
 | Network NAT | `virsh net-list --all` | `default` active, autostart yes |
-| Snapshot | `virsh snapshot-list ubuntu-kvm` | belum ada (dibuat setelah instalasi guest selesai) |
+| Snapshot | `virsh snapshot-list ubuntu-kvm` | `fresh-install` (internal, 2026-12-14 23:44:17, state running) |
+| IP guest dari host | `virsh domifaddr ubuntu-kvm` | `192.168.122.74/24` (MAC `52:54:00:01:ac:12`) |
 
-Verifikasi **di dalam guest** (harus dijalankan manual karena butuh login guest):
+Verifikasi **di dalam guest** — detail lengkap di
+[`logs/guest-verifikasi.log`](./logs/guest-verifikasi.log) (keluaran dibaca langsung dari
+konsol VM, tangkapan layar `logs/guest-console.png`):
 
-| Perintah di guest | Hasil yang diharapkan | Status |
-|-------------------|-----------------------|--------|
-| `systemd-detect-virt` | `kvm` | _lihat bagian 8_ |
-| `nproc` | `2` | _lihat bagian 8_ |
-| `free -h` | total ± 2,0 GiB | _lihat bagian 8_ |
-| `lsblk` | disk 20G pada `vda` | _lihat bagian 8_ |
-| `ip -brief addr` | IP `192.168.122.x` | _lihat bagian 8_ |
+| Perintah di guest | Hasil | Status |
+|-------------------|-------|--------|
+| `systemd-detect-virt` | `kvm` | sesuai |
+| `nproc` | `2` | sesuai |
+| `free -h` | total `1,9Gi` | sesuai (± 2 GB) |
+| `lsblk` | `vda` 20G, LVM `/` 10G, `/boot` 1,8G | sesuai (disk 20 GB) |
+| `ip -brief addr` | `enp1s0` = `192.168.122.74/24` | sesuai (NAT) |
+
+Identitas guest: **Ubuntu 24.04.5 LTS**, hostname `ubuntuhannzd`, user `hannzd`.
+Installer memakai LVM; logical volume `/` yang dibuat otomatis berukuran 10 GiB dan
+masih menyisakan ruang di volume group (tidak diubah karena di luar kebutuhan Progres 2).
 
 ## 6. Kendala yang Benar-benar Terjadi dan Solusinya
 
@@ -130,22 +137,26 @@ Verifikasi **di dalam guest** (harus dijalankan manual karena butuh login guest)
    Ini keterbatasan nested virtualization WSL2, tidak memengaruhi pembuatan VM.
 8. **`virt-manager` tidak bisa dibuka** di WSL2 (tidak ada display GUI).
    Pengelolaan VM dilakukan lewat `virsh` dan konsol VNC/noVNC.
+9. **Pesan `[FAILED] Failed unmounting cdrom.mount` saat reboot pertama** setelah
+   instalasi selesai. Penyebab: media instalasi (ISO) masih terpasang di CD-ROM virtual,
+   sehingga installer meminta media dilepas sebelum reboot.
+   Solusi: domain dimatikan, source ISO dilepas dari `sda`, boot order diubah ke `hd`,
+   lalu domain dinyalakan lagi — sistem hasil instalasi boot normal dari `vda`.
+10. **Konsol VNC tidak menerima ketikan** sampai area layar diklik.
+    Solusi: klik sekali di area konsol noVNC sebelum mengetik.
 
 ## 7. Status
 
-**Sebagian** — instalasi hypervisor selesai dan VM berjalan dengan akselerasi KVM;
-instalasi sistem operasi di dalam guest masih menunggu penyelesaian manual.
+**Selesai** — KVM/QEMU + libvirt terpasang, VM `ubuntu-kvm` (Ubuntu Server 24.04.5)
+berjalan dengan akselerasi KVM (`domain type='kvm'`, `systemd-detect-virt` = `kvm`),
+snapshot `fresh-install` dibuat, dan bukti tersimpan di `logs/` serta `config/`.
 
 ## 8. Yang Masih Harus Dikerjakan Manual
 
-1. Menyelesaikan instalasi Ubuntu Server 24.04 di konsol VM
-   (`http://localhost:6080/vnc.html?autoconnect=true&resize=scale`).
-2. Setelah instalasi: mengubah boot order kembali ke `hd`, lalu menjalankan
-   `virsh snapshot-create-as ubuntu-kvm fresh-install "Ubuntu baru selesai install"`.
-3. Menjalankan verifikasi di dalam guest (`systemd-detect-virt`, `nproc`, `free -h`,
-   `lsblk`, `ip -brief addr`) dan mengambil screenshot sesuai
-   [`screenshots/DAFTAR.md`](./screenshots/DAFTAR.md).
-4. Mengambil seluruh screenshot manual yang terdaftar di `screenshots/DAFTAR.md`.
+1. Mengambil screenshot asli dan menyimpannya di `kvm-qemu/screenshots/` sesuai daftar di
+   [`screenshots/DAFTAR.md`](./screenshots/DAFTAR.md), lalu commit.
+2. (Opsional) memperluas logical volume `/` di guest bila ingin memakai seluruh 18,2 GiB
+   volume group: `sudo lvextend -l +100%FREE /dev/ubuntu-vg/ubuntu-lv && sudo resize2fs /dev/ubuntu-vg/ubuntu-lv`.
 
 ## 9. Catatan Keterbatasan
 

@@ -1,0 +1,52 @@
+# Verifikasi di dalam Guest (VM ubuntu-kvm)
+
+Tanggal pencatatan : 2026-12-14 (konsol VM), diambil ulang 2026-12-15
+Metode             : dijalankan langsung oleh Muhammad Raihansyah di konsol VM
+                     (VNC/noVNC), keluaran dibaca dari framebuffer konsol dan
+                     disalin apa adanya ke berkas ini.
+Tangkapan layar    : `logs/guest-console.png` (hasil `virsh screenshot ubuntu-kvm`)
+Prompt             : `hannzd@ubuntuhannzd:~$`
+OS di guest        : Ubuntu 24.04.5 LTS
+
+## Perintah dan keluaran
+
+```text
+hannzd@ubuntuhannzd:~$ systemd-detect-virt; nproc; free -h; lsblk; ip -brief addr
+kvm
+2
+               total        used        free      shared  buff/cache   available
+Mem:           1,9Gi       324Mi       1,5Gi       5,0Mi       295Mi       1,4Gi
+Swap:          1,0Gi          0B       1,0Gi
+NAME                      MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
+sr0                        11:0    1 1024M  0 rom
+vda                       253:0    0   20G  0 disk
+├─vda1                    253:1    0    1M  0 part
+├─vda2                    253:2    0  1,8G  0 part /boot
+└─vda3                    253:3    0 18,2G  0 part
+  └─ubuntu--vg-ubuntu--lv 252:0    0   10G  0 lvm  /
+lo                          UNKNOWN        127.0.0.1/8 ::1/128
+enp1s0                      UP             192.168.122.74/24 metric 100 fe80::5054:ff:fe01:ac12/64
+```
+
+## Bukti pendukung dari sisi host (libvirt)
+
+```text
+$ virsh domifaddr ubuntu-kvm
+ Name       MAC address          Protocol     Address
+-------------------------------------------------------------------------------
+ vnet4      52:54:00:01:ac:12    ipv4         192.168.122.74/24
+
+$ virsh net-dhcp-leases default
+ Expiry Time           MAC address         Protocol     IP address          Hostname       Client ID or DUID
+ 2026-12-15 01:13:57   52:54:00:01:ac:12   ipv4         192.168.122.74/24   ubuntuhannzd   ff:56:50:4d:98:00:02:00:00:ab:11:c6:3c:d1:2f:c5:3b:79:cd
+```
+
+## Kesimpulan
+
+| Pemeriksaan | Hasil | Sesuai target |
+|-------------|-------|---------------|
+| `systemd-detect-virt` | `kvm` | ya |
+| `nproc` | `2` | ya (2 vCPU) |
+| `free -h` | total `1,9Gi` | ya (± 2 GB) |
+| `lsblk` | `vda` 20G (LVM: `/` 10G, `/boot` 1,8G) | ya (disk 20 GB qcow2) |
+| `ip -brief addr` | `enp1s0` = `192.168.122.74/24` | ya (NAT libvirt) |

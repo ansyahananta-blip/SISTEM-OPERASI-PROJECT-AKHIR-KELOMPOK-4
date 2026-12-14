@@ -1,4 +1,4 @@
-verifikasi.log — dibuat 2026-12-14T23:02:44+07:00
+verifikasi.log — dibuat 2026-12-15T00:28:53+07:00
 host: Linux LAPTOP-FRRL9N4M 6.18.33.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026 x86_64 GNU/Linux
 
 ========== 1. kvm-ok ==========
@@ -11,7 +11,7 @@ kvm_intel             368640  4
 kvm                  1003520  3 kvm_intel
 
 ========== 3. /dev/kvm ==========
-crw-rw---- 1 root kvm 10, 232 Dec 14 23:00 /dev/kvm
+crw-rw---- 1 root kvm 10, 232 Dec 14 23:42 /dev/kvm
 
 ========== 4. Versi perangkat ==========
 QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)
@@ -49,20 +49,25 @@ virt-install: 5.1.0
 ========== 6. virsh list --all ==========
  Id   Name         State
 ----------------------------
- 6    ubuntu-kvm   running
+ 7    ubuntu-kvm   running
 
 
 ========== 7. Tipe domain (harus kvm) ==========
-<domain type='kvm' id='6'>
+<domain type='kvm' id='7'>
+
+========== 7b. Akselerasi KVM di QEMU (QEMU monitor) ==========
+kvm support: enabled
+
+
 
 ========== 8. Info domain ==========
-Id:             6
+Id:             7
 Name:           ubuntu-kvm
 UUID:           3070d523-8e01-42ed-8554-3795de6bdb9f
 OS Type:        hvm
 State:          running
 CPU(s):         2
-CPU time:       239.5s
+CPU time:       199.6s
 Max memory:     2097152 KiB
 Used memory:    2097152 KiB
 Persistent:     yes
@@ -71,20 +76,25 @@ Autostart Once: disable
 Managed save:   no
 Security model: none
 Security DOI:   0
+Messages:       tainted: custom monitor control commands issued
 
 
 ========== 9. Disk domain ==========
  Target   Source
-------------------------------------------------------------------------
+----------------------------------------------------
  vda      /var/lib/libvirt/images/ubuntu-kvm.qcow2
- sda      /var/lib/libvirt/images/ubuntu-24.04.5-live-server-amd64.iso
+ sda      -
 
 
 image: /var/lib/libvirt/images/ubuntu-kvm.qcow2
 file format: qcow2
 virtual size: 20 GiB (21474836480 bytes)
-disk size: 3.32 MiB
+disk size: 4.24 GiB
 cluster_size: 65536
+cleanly shut down: no
+Snapshot list:
+ID      TAG               VM_SIZE                DATE        VM_CLOCK     ICOUNT
+1       fresh-install     655 MiB 2026-12-14 23:44:17  0000:01:16.781         --
 Format specific information:
     compat: 1.1
     compression type: zlib
@@ -96,7 +106,7 @@ Child node '/file':
     filename: /var/lib/libvirt/images/ubuntu-kvm.qcow2
     protocol type: file
     file length: 20 GiB (21478375424 bytes)
-    disk size: 3.32 MiB
+    disk size: 4.24 GiB
 
 ========== 10. Jaringan ==========
  Name      State    Autostart   Persistent
@@ -113,8 +123,9 @@ Bridge:         virbr0
 virbr0           UP             192.168.122.1/24 
 
 ========== 11. Snapshot ==========
- Name   Creation Time   State
--------------------------------
+ Name            Creation Time               State
+------------------------------------------------------
+ fresh-install   2026-12-14 23:44:17 +0700   running
 
 
 ========== 12. Simpan XML konfigurasi VM ==========
@@ -137,5 +148,5 @@ karena membutuhkan login guest. Tempel hasilnya ke laporan:
   ip -brief addr             -> IP dari 192.168.122.0/24 (NAT libvirt)
   sudo dmidecode -s system-product-name  -> "KVM" (opsional)
 
-Selesai: 2026-12-14T23:02:47+07:00
+Selesai: 2026-12-15T00:28:57+07:00
 Log: /mnt/c/Users/NITRO/Documents/KULIAH RAIHANSYAH/Sistem Operasi/SISTEM-OPERASI-PROJECT-AKHIR-KELOMPOK-4/kvm-qemu/logs/verifikasi.log

@@ -23,7 +23,7 @@ Diperbarui: 14 Desember 2026
 | Hypervisor | Progres 2: Instalasi | Bukti di repository |
 |-----------|----------------------|---------------------|
 | Proxmox VE | Belum ada artefak di repository (folder `proxmox/` belum ada) | — |
-| KVM/QEMU + libvirt | Terpasang + VM uji dibuat (instalasi OS guest: lihat catatan di `kvm-qemu/README.md`) | [`kvm-qemu/README.md`](./kvm-qemu/README.md), `kvm-qemu/logs/`, `kvm-qemu/config/` |
+| KVM/QEMU + libvirt | **Selesai** — terpasang, VM Ubuntu Server 24.04.5 berjalan dengan akselerasi KVM | [`kvm-qemu/README.md`](./kvm-qemu/README.md), `kvm-qemu/logs/`, `kvm-qemu/config/` |
 | VirtualBox | Belum ada artefak di repository (folder `virtualbox/` belum ada) | — |
 
 ## Struktur Repository

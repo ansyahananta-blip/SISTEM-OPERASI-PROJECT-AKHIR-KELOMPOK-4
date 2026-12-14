@@ -47,6 +47,9 @@ virsh list --all 2>&1
 section "7. Tipe domain (harus kvm)"
 virsh dumpxml "$VM_NAME" 2>&1 | grep -E "domain type" || echo "domain $VM_NAME belum ada"
 
+section "7b. Akselerasi KVM di QEMU (QEMU monitor)"
+virsh qemu-monitor-command "$VM_NAME" --hmp 'info kvm' 2>&1 || true
+
 section "8. Info domain"
 virsh dominfo "$VM_NAME" 2>&1
 
