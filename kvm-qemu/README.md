@@ -153,8 +153,10 @@ snapshot `fresh-install` dibuat, dan bukti tersimpan di `logs/` serta `config/`.
 
 ## 8. Yang Masih Harus Dikerjakan Manual
 
-1. Mengambil screenshot asli dan menyimpannya di `kvm-qemu/screenshots/` sesuai daftar di
-   [`screenshots/DAFTAR.md`](./screenshots/DAFTAR.md), lalu commit.
+1. Tangkapan layar sudah tersedia di [`screenshots/`](./screenshots/DAFTAR.md) (14 file):
+   layar host diambil dari terminal X berisi keluaran nyata, layar guest dari framebuffer
+   QEMU. Yang belum ada hanya `09-instalasi-ubuntu.png` karena layar installer sudah lewat.
+   Silakan ambil ulang manual bila dosen meminta screenshot dari layar sendiri.
 2. (Opsional) memperluas logical volume `/` di guest bila ingin memakai seluruh 18,2 GiB
    volume group: `sudo lvextend -l +100%FREE /dev/ubuntu-vg/ubuntu-lv && sudo resize2fs /dev/ubuntu-vg/ubuntu-lv`.
 

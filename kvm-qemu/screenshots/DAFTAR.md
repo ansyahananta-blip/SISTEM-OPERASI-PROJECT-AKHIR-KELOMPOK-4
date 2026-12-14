@@ -1,32 +1,37 @@
-# Daftar Screenshot Manual — KVM/QEMU (Progres 2)
+# Daftar Screenshot — KVM/QEMU (Progres 2)
 
-Semua screenshot **harus kamu ambil sendiri** dari layar asli (tidak boleh hasil editan/rekayasa).
-Simpan dengan nama file di bawah ini, di dalam folder `kvm-qemu/screenshots/`, lalu commit.
+Folder ini berisi tangkapan layar **asli** (bukan mockup). Metodenya dibedakan:
 
-Host yang dipakai: **WSL2 Ubuntu 26.04 di Windows 11** (Acer Nitro ANV15-51).
-Buka terminal WSL dari Windows: `wsl -d Ubuntu-26.04`.
+- **[FB]** tangkapan framebuffer QEMU (`virsh screenshot ubuntu-kvm`) saat konsol VM menampilkan
+  keluaran perintah yang benar-benar dijalankan di dalam guest.
+- **[XT]** tangkapan piksel jendela `xterm` pada display virtual (`Xvfb`) di WSL2, tempat
+  perintah host dijalankan langsung. Baris perintah ikut terlihat karena `set -v`.
 
-| No | Nama file yang disarankan | Yang harus difoto | Perintah / layar |
-|----|---------------------------|-------------------|------------------|
-| 1 | `01-host-wsl.png` | Identitas host: WSL2 Ubuntu, kernel, RAM | `cat /etc/os-release; uname -r; free -h` |
-| 2 | `02-vmx-dan-devkvm.png` | Flag vmx dan `/dev/kvm` | `grep -Ec '(vmx\|svm)' /proc/cpuinfo; ls -l /dev/kvm` |
-| 3 | `03-install-selesai.png` | Akhir proses `install_kvm.sh` (bagian ringkasan/versi paket) | `tail -40 ~/.../kvm-qemu/logs/install.log` |
-| 4 | `04-kvm-ok.png` | Output `kvm-ok` | `kvm-ok` |
-| 5 | `05-virt-host-validate.png` | Hasil validasi host | `virt-host-validate qemu` |
-| 6 | `06-network-default.png` | Network NAT `default` aktif + `virbr0` | `virsh net-list --all; ip -brief addr show virbr0` |
-| 7 | `07-virsh-list-all.png` | Daftar domain | `virsh list --all` |
-| 8 | `08-domain-type-kvm.png` | Bukti akselerasi: `domain type='kvm'` | `virsh dumpxml ubuntu-kvm \| grep "domain type"` |
-| 9 | `09-instalasi-ubuntu.png` | Layar installer Ubuntu Server 24.04 di konsol VM | VNC ke `localhost:5901` saat instalasi |
-| 10 | `10-guest-login.png` | Login ke dalam VM, tampak prompt guest | Konsol VNC setelah instalasi selesai |
-| 11 | `11-guest-detect-virt.png` | Bukti guest berjalan di atas KVM | Di dalam VM: `systemd-detect-virt; nproc; free -h; lsblk` |
-| 12 | `12-guest-ip.png` | Guest dapat IP dari NAT libvirt | Di dalam VM: `ip -brief addr` |
-| 13 | `13-snapshot.png` | Snapshot `fresh-install` ada | `virsh snapshot-list ubuntu-kvm` |
-| 14 | `14-vm-spesifikasi.png` | vCPU/RAM/disk sesuai target | `virsh dominfo ubuntu-kvm; virsh domblklist ubuntu-kvm` |
+| No | File | Isi | Metode | Status |
+|----|------|-----|--------|--------|
+| 1 | `01-host-wsl.png` | `/etc/os-release`, kernel WSL2, `nproc`, `free -h` | [XT] | ada |
+| 2 | `02-vmx-dan-devkvm.png` | hitungan flag `vmx` (24), `/dev/kvm`, `lsmod \| grep kvm` | [XT] | ada |
+| 3 | `03-install-selesai.png` | versi QEMU 10.2.1, libvirt 12.0.0, virt-install 5.1.0, paket terkait | [XT] | ada |
+| 4 | `04-kvm-ok.png` | keluaran `kvm-ok` | [XT] | ada |
+| 5 | `05-virt-host-validate.png` | `virt-host-validate qemu` (PASS + WARN) | [XT] | ada |
+| 6 | `06-network-default.png` | `virsh net-list`, `net-info default`, `virbr0` | [XT] | ada |
+| 7 | `07-virsh-list-all.png` | `virsh list --all` + `dominfo` | [XT] | ada |
+| 8 | `08-domain-type-kvm.png` | `domain type='kvm'` + `info kvm` → `kvm support: enabled` | [XT] | ada |
+| 9 | `09-instalasi-ubuntu.png` | layar installer Ubuntu Server 24.04 | — | **tidak tersedia** (layar instalasi sudah lewat; instalasi dikerjakan manual oleh Raihansyah) |
+| 10 | `10-guest-login.png` | sesi login guest (banner MOTD + prompt `hannzd@ubuntuhannzd`) | [FB] | ada |
+| 11 | `11-guest-detect-virt.png` | `systemd-detect-virt` = `kvm`, `nproc` = 2, `free -h` | [FB] | ada |
+| 12 | `12-guest-ip.png` | `ip -brief addr` → `192.168.122.74/24` | [FB] | ada |
+| 13 | `13-snapshot.png` | `virsh snapshot-list` + `snapshot-info fresh-install` | [XT] | ada |
+| 14 | `14-vm-spesifikasi.png` | `dominfo` (2 vCPU, 2 GiB), `domblklist`, `qemu-img info` (20 GiB) | [XT] | ada |
+| 15 | `15-guest-lsblk.png` | `lsblk` di guest: `vda` 20G, LVM `/` 10G, `/boot` 1,8G | [FB] | ada |
 
-Catatan:
+## Catatan
 
-- `virt-manager` ikut terpasang, tetapi **tidak bisa dibuka** di WSL2 (tidak ada display GUI).
-  Kalau ingin screenshot GUI virt-manager, jalankan dari Linux desktop/VM lain, atau lewati.
-- Untuk VNC di Windows gunakan klien VNC apa pun (RealVNC Viewer / TigerVNC / UltraVNC) ke
-  `localhost:5901`. Jangan simpan password VNC di repo.
-- Screenshot yang belum diambil jangan dibuatkan file placeholder — biarkan tidak ada.
+- Screenshot [XT] menampilkan baris perintah (efek `set -v`) beserta keluaran aslinya;
+  tidak ada keluaran yang diketik ulang atau ditempel manual.
+- Screenshot [FB] berasal dari framebuffer VM yang sedang berjalan; perintah dikirim ke
+  konsol guest dan keluarannya tampil di layar sebelum ditangkap.
+- Kalau dosen/asisten meminta screenshot “dari layar sendiri” (mis. Windows + jendela
+  browser noVNC), silakan ambil ulang secara manual; isinya akan sama dengan file di atas.
+- Untuk nomor 9, layar installer bisa difoto ulang hanya dengan mengulang instalasi
+  (tidak dilakukan agar VM hasil instalasi tidak rusak).
