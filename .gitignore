@@ -1,0 +1,13 @@
+# Berkas citra/disk besar tidak ikut di-commit
+*.iso
+*.qcow2
+*.vdi
+*.vmdk
+*.ova
+*.img
+*.part
+
+# Berkas sementara
+*.swp
+.DS_Store
+Thumbs.db

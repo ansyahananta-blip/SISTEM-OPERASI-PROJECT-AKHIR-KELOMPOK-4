@@ -1,0 +1,26 @@
+ISO: /var/lib/libvirt/images/ubuntu-24.04.5-live-server-amd64.iso (4080486400 byte)
+Mulai: 2026-12-14T22:51:31+07:00
+ Name      State    Autostart   Persistent
+--------------------------------------------
+ default   active   yes         yes
+
+
+Membuat domain ubuntu-kvm (2 vCPU, 2048 MB, 20 GB qcow2) ...
+WARNING  Requested memory 2048 MiB is less than the recommended 3072 MiB for OS ubuntu24.04
+
+Starting install...
+Allocating 'ubuntu-kvm.qcow2'                               |  20 GB  00:00     
+Creating domain...                                          |         00:00     
+
+Domain is still running. Installation may be in progress.
+You can reconnect to the console to complete the installation process.
+[exit=0]
+
+Domain dibuat. Installer Ubuntu Server tampil di konsol VNC:
+  host: 127.0.0.1  port: 5901  (dari Windows: localhost:5901)
+
+ Id   Name         State
+----------------------------
+ 1    ubuntu-kvm   running
+
+Selesai: 2026-12-14T22:51:34+07:00

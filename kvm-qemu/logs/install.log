@@ -1,0 +1,179 @@
+install_kvm.sh — mulai 2026-12-14T22:32:29+07:00
+Hostname : LAPTOP-FRRL9N4M
+User     : root  (target group untuk: root)
+
+
+========== 1. IDENTITAS HOST ==========
+PRETTY_NAME="Ubuntu 26.04.1 LTS"
+NAME="Ubuntu"
+VERSION_ID="26.04"
+VERSION="26.04.1 LTS (Resolute Raccoon)"
+VERSION_CODENAME=resolute
+ID=ubuntu
+Kernel  : 6.18.33.2-microsoft-standard-WSL2
+Arsitektur: x86_64
+Lingkungan: WSL2 (Windows Subsystem for Linux) — KVM bersifat nested
+Memori:
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       525Mi       1.9Gi       3.5Mi       1.3Gi       3.2Gi
+Swap:          1.0Gi          0B       1.0Gi
+Disk /:
+/dev/sdd       1007G  2.5G  954G   1% /
+
+
+========== 2. CEK VIRTUALISASI CPU (VT-x / AMD-V) ==========
+Jumlah baris CPU dengan flag vmx/svm: 24
+STATUS: virtualisasi CPU terdeteksi
+vmx
+crw-rw---- 1 root kvm 10, 232 Dec 14 22:32 /dev/kvm
+STATUS: /dev/kvm tersedia
+
+
+========== 3. INSTALASI PAKET (apt) ==========
+
+$ apt-get update
+Get:1 http://security.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+Hit:2 http://archive.ubuntu.com/ubuntu resolute InRelease
+Get:3 http://archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+Get:4 http://security.ubuntu.com/ubuntu resolute-security/main amd64 Packages [858 kB]
+Get:5 http://archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+Get:6 http://security.ubuntu.com/ubuntu resolute-security/main Translation-en [186 kB]
+Get:7 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Packages [990 kB]
+Get:8 http://security.ubuntu.com/ubuntu resolute-security/main amd64 Components [46.7 kB]
+Get:9 http://security.ubuntu.com/ubuntu resolute-security/universe amd64 Packages [615 kB]
+Get:10 http://security.ubuntu.com/ubuntu resolute-security/universe Translation-en [123 kB]
+Get:11 http://security.ubuntu.com/ubuntu resolute-security/universe amd64 Components [62.7 kB]
+Get:12 http://archive.ubuntu.com/ubuntu resolute-updates/main amd64 Components [110 kB]
+Get:13 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Packages [477 kB]
+Get:14 http://archive.ubuntu.com/ubuntu resolute-updates/universe amd64 Components [208 kB]
+Get:15 http://archive.ubuntu.com/ubuntu resolute-backports/universe amd64 Packages [3140 B]
+Get:16 http://archive.ubuntu.com/ubuntu resolute-backports/universe amd64 Components [1056 B]
+Fetched 4092 kB in 9s (452 kB/s)
+Reading package lists...
+[exit=0]
+
+--- paket: cpu-checker ---
+OK   : cpu-checker 0.7-1.4build1
+
+--- paket: qemu-system-x86 ---
+OK   : qemu-system-x86 1:10.2.1+ds-1ubuntu3.4
+
+--- paket: qemu-utils ---
+OK   : qemu-utils 1:10.2.1+ds-1ubuntu3.4
+
+--- paket: libvirt-daemon-system ---
+OK   : libvirt-daemon-system 12.0.0-1ubuntu5.7
+
+--- paket: libvirt-clients ---
+OK   : libvirt-clients 12.0.0-1ubuntu5.7
+
+--- paket: virtinst ---
+OK   : virtinst 1:5.1.0-1ubuntu0.1
+
+--- paket: virt-manager ---
+OK   : virt-manager 1:5.1.0-1ubuntu0.1
+
+--- paket: bridge-utils ---
+OK   : bridge-utils 1.7.1-4ubuntu3
+
+--- paket: ovmf ---
+OK   : ovmf 2025.11-3ubuntu7.4
+
+Semua paket terpasang.
+
+
+========== 4. VERSI PERANGKAT ==========
+QEMU emulator version 10.2.1 (Debian 1:10.2.1+ds-1ubuntu3.4)
+Copyright (c) 2003-2025 Fabrice Bellard and the QEMU Project developers
+libvirt: 12.0.0
+virt-install: 5.1.0
+OS guest yang dikenal virt-install (ubuntu24.04): tidak ditemukan
+
+
+========== 5. kvm-ok ==========
+
+$ kvm-ok
+INFO: /dev/kvm exists
+KVM acceleration can be used
+[exit=0]
+
+
+========== 6. SERVICE libvirtd ==========
+Unit libvirtd tidak ada, memakai daemon modular (virtqemud).
+
+$ systemctl enable --now virtqemud.socket virtnetworkd.socket virtstoraged.socket
+Failed to enable unit: Unit virtqemud.socket does not exist
+[exit=1]
+
+
+========== 7. TAMBAH USER KE GROUP libvirt & kvm ==========
+
+$ usermod -aG libvirt,kvm root
+[exit=0]
+Group user root sekarang:
+root kvm libvirt
+(perubahan group berlaku setelah login ulang)
+
+
+========== 8. virt-host-validate ==========
+  QEMU: Checking for hardware virtualization                                 : PASS
+ (VMX)
+  QEMU: Checking if device '/dev/kvm' exists                                 : PASS
+
+  QEMU: Checking if device '/dev/kvm' is accessible                          : PASS
+
+  QEMU: Checking if device '/dev/cpu/0/msr' exists                           : PASS
+
+  QEMU: Checking if device '/dev/vhost-net' exists                           : PASS
+
+  QEMU: Checking if device '/dev/net/tun' exists                             : PASS
+
+  QEMU: Checking for cgroup 'cpu' controller support                         : PASS
+
+  QEMU: Checking for cgroup 'cpuacct' controller support                     : PASS
+
+  QEMU: Checking for cgroup 'cpuset' controller support                      : PASS
+
+  QEMU: Checking for cgroup 'memory' controller support                      : PASS
+
+  QEMU: Checking for cgroup 'devices' controller support                     : PASS
+
+  QEMU: Checking for cgroup 'blkio' controller support                       : PASS
+
+  QEMU: Checking for device assignment IOMMU support                         : WARN (No ACPI DMAR table found, IOMMU either disabled in BIOS or not supported by this hardware platform)
+  QEMU: Checking for secure guest support                                    : WARN (None of SEV, SEV-ES, SEV-SNP, TDX available)
+
+
+========== 9. JARINGAN NAT DEFAULT libvirt ==========
+
+$ virsh net-list --all
+ Name      State    Autostart   Persistent
+--------------------------------------------
+ default   active   yes         yes
+
+[exit=0]
+
+$ virsh net-start default
+error: Failed to start network default
+error: Requested operation is not valid: network is already active
+
+[exit=1]
+
+$ virsh net-autostart default
+Network default marked as autostarted
+
+[exit=0]
+
+$ virsh net-list --all
+ Name      State    Autostart   Persistent
+--------------------------------------------
+ default   active   yes         yes
+
+[exit=0]
+ip_forward: 1
+virbr0           DOWN           192.168.122.1/24 
+
+
+========== 10. RINGKASAN ==========
+Log lengkap: /mnt/c/Users/NITRO/Documents/KULIAH RAIHANSYAH/Sistem Operasi/SISTEM-OPERASI-PROJECT-AKHIR-KELOMPOK-4/kvm-qemu/logs/install.log
+Selesai: 2026-12-14T22:34:29+07:00

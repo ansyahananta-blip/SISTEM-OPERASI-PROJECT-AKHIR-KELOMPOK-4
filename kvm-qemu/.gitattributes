@@ -1,0 +1,2 @@
+# Skrip shell disimpan dengan akhir baris LF agar bisa dieksekusi di Linux/WSL
+*.sh text eol=lf
