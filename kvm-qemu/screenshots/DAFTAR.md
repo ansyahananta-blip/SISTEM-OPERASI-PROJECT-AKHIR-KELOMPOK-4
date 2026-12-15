@@ -31,7 +31,5 @@ Folder ini berisi tangkapan layar **asli** (bukan mockup). Metodenya dibedakan:
   tidak ada keluaran yang diketik ulang atau ditempel manual.
 - Screenshot [FB] berasal dari framebuffer VM yang sedang berjalan; perintah dikirim ke
   konsol guest dan keluarannya tampil di layar sebelum ditangkap.
-- Kalau dosen/asisten meminta screenshot “dari layar sendiri” (mis. Windows + jendela
-  browser noVNC), silakan ambil ulang secara manual; isinya akan sama dengan file di atas.
-- Untuk nomor 9, layar installer bisa difoto ulang hanya dengan mengulang instalasi
-  (tidak dilakukan agar VM hasil instalasi tidak rusak).
+- Nomor 9 tidak tersedia karena layar instalasi sudah lewat; mengulanginya berarti
+  menginstal ulang VM dari awal sehingga tidak dilakukan.

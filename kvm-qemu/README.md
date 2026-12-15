@@ -113,7 +113,7 @@ masih menyisakan ruang di volume group (tidak diubah karena di luar kebutuhan Pr
 
 ## 6. Kendala yang Benar-benar Terjadi dan Solusinya
 
-1. **`sudo` minta password interaktif.**
+1. **`sudo` memerlukan password interaktif.**
    Solusi: perintah root dijalankan lewat `wsl -d Ubuntu-26.04 -u root` (tanpa menyimpan
    password di mana pun), satu perintah pada satu waktu.
 2. **Skrip gagal mendeteksi `libvirtd`** sehingga masuk ke cabang "daemon modular" dan
@@ -139,7 +139,7 @@ masih menyisakan ruang di volume group (tidak diubah karena di luar kebutuhan Pr
    Pengelolaan VM dilakukan lewat `virsh` dan konsol VNC/noVNC.
 9. **Pesan `[FAILED] Failed unmounting cdrom.mount` saat reboot pertama** setelah
    instalasi selesai. Penyebab: media instalasi (ISO) masih terpasang di CD-ROM virtual,
-   sehingga installer meminta media dilepas sebelum reboot.
+   sementara proses reboot mengharuskan media tersebut dilepas.
    Solusi: domain dimatikan, source ISO dilepas dari `sda`, boot order diubah ke `hd`,
    lalu domain dinyalakan lagi — sistem hasil instalasi boot normal dari `vda`.
 10. **Konsol VNC tidak menerima ketikan** sampai area layar diklik.
@@ -151,21 +151,3 @@ masih menyisakan ruang di volume group (tidak diubah karena di luar kebutuhan Pr
 berjalan dengan akselerasi KVM (`domain type='kvm'`, `systemd-detect-virt` = `kvm`),
 snapshot `fresh-install` dibuat, dan bukti tersimpan di `logs/` serta `config/`.
 
-## 8. Yang Masih Harus Dikerjakan Manual
-
-1. Tangkapan layar sudah tersedia di [`screenshots/`](./screenshots/DAFTAR.md) (14 file):
-   layar host diambil dari terminal X berisi keluaran nyata, layar guest dari framebuffer
-   QEMU. Yang belum ada hanya `09-instalasi-ubuntu.png` karena layar installer sudah lewat.
-   Silakan ambil ulang manual bila dosen meminta screenshot dari layar sendiri.
-2. (Opsional) memperluas logical volume `/` di guest bila ingin memakai seluruh 18,2 GiB
-   volume group: `sudo lvextend -l +100%FREE /dev/ubuntu-vg/ubuntu-lv && sudo resize2fs /dev/ubuntu-vg/ubuntu-lv`.
-
-## 9. Catatan Keterbatasan
-
-- KVM berjalan **nested di WSL2**, bukan di Linux native. Kinerja lebih rendah daripada
-  KVM bare-metal dan fitur seperti IOMMU/passthrough, SEV, serta nested VM di dalam guest
-  tidak tersedia.
-- RAM WSL2 hanya 3,7 GiB (default), sehingga VM 2 GiB menyisakan memori terbatas untuk host.
-  RAM WSL2 dapat dinaikkan lewat `%UserProfile%\.wslconfig` bila diperlukan.
-- Host fisik Windows, jadi Proxmox VE (bagian anggota lain) kemungkinan juga memerlukan
-  nested virtualization; hal ini di luar cakupan dokumen ini.
