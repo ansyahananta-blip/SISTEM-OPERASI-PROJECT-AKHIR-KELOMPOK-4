@@ -11,7 +11,7 @@ Universitas Maritim Raja Ali Haji · 2026
 | No | Nama | NIM | Bagian |
 |----|------|-----|--------|
 | 1 | Alfania Alika Safitri | 2501020136 | — |
-| 2 | Dwiansyah Ananta Tulus | 2501020127 | — |
+| 2 | Dwiansyah Ananta Tulus | 2501020127 | Proposal |
 | 3 | Muhammad Raihansyah | 2501020117 | KVM/QEMU + libvirt |
 | 4 | Muhammad Farhan | 2501020143 | — |
 | 5 | Fariska Melsa Zalfa | 2501020145 | — |
